@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFAC00">
+<title>政是我的菜</title>
+<style>
+:root{--ink:#272521;--paper:#fff8e7;--bg:#a4a021;--pink:#f1a7ad;--aqua:#71cfca;--yellow:#ffe06a;--red:#c74854}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100svh;line-height:1.5;background-image:radial-gradient(#2b2b1916 .7px,transparent .7px);background-size:4px 4px}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:4px solid #fff;outline-offset:5px}button:disabled{cursor:default}
+.shell{max-width:1150px;margin:0 auto;min-height:100svh;padding:22px 38px 18px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;gap:12px}
+.brand{font-size:clamp(17px,2.2vw,26px);font-weight:1000;letter-spacing:.035em;line-height:1.1}.brand small{display:block;font-size:11px;margin-top:5px;letter-spacing:.17em;font-weight:700}
+.reset{background:transparent;border:1.5px solid var(--ink);border-radius:100px;padding:7px 16px;font-weight:800;font-size:14px}.reset:hover{background:var(--paper)}
+main{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px 0;min-height:0}
+.game-top{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:900;letter-spacing:.07em}.progress{display:flex;gap:5px}.progress span{height:7px;width:25px;border:1px solid var(--ink);border-radius:8px;background:#e2dca2}.progress .done{background:var(--ink)}.progress .current{background:var(--pink)}
+h1,h2,p{margin:0}h1{font-weight:1000;font-size:clamp(30px,4.5vw,60px);letter-spacing:-.045em;line-height:1.15;color:#ffd4d9;text-shadow:1.5px 1.5px 0 var(--ink);-webkit-text-stroke:.2px var(--ink)}
+.scene{font-size:clamp(17px,2.1vw,24px);font-weight:800;max-width:850px;margin:2px auto 0;line-height:1.4}.question-label{font-weight:900;letter-spacing:.08em;background:var(--ink);color:var(--paper);padding:3px 11px;border-radius:2px;font-size:13px;display:inline-block}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch;width:min(100%,720px);padding:10px 2px 8px;position:relative}
+.card{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:15px;background:var(--cardcolor,var(--pink));padding:12px;box-shadow:5px 6px 0 var(--ink);text-align:left;position:relative;min-width:0;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.card.a{--cardcolor:var(--pink);transform:rotate(-2deg)}.card.b{--cardcolor:var(--aqua);transform:rotate(2deg)}button.card:hover{transform:rotate(0) translateY(-7px);box-shadow:8px 10px 0 var(--ink)}button.card:active{transform:translateY(3px);box-shadow:2px 2px 0}
+.card-inner{background:var(--paper);border:1.8px solid var(--ink);border-radius:7px;overflow:hidden;display:flex;flex-direction:column;flex:1}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;gap:7px;border-bottom:1.8px solid var(--ink);font-size:13px;font-weight:900;letter-spacing:.09em}.letter{display:flex;align-items:center;justify-content:center;width:31px;height:31px;border:1.8px solid var(--ink);border-radius:50%;background:var(--cardcolor);font-family:Georgia,serif;font-size:20px;letter-spacing:0}
+.picture{height:clamp(100px,19vh,206px);background:#f3eedc;border-bottom:1.8px solid var(--ink);position:relative;overflow:hidden}.picture:before{content:"";position:absolute;inset:8px;border:1px solid #d6d1c0}.picture img{width:100%;height:100%;object-fit:cover;position:relative}
+.card-copy{padding:13px 14px 16px;display:flex;flex-direction:column;justify-content:center;flex:1;min-height:120px}.quote{font-weight:900;font-size:clamp(17px,2.2vw,22px);line-height:1.5;letter-spacing:-.02em;margin:0}.pick{display:flex;align-items:center;justify-content:center;border-top:1.8px solid var(--ink);padding:9px;font-weight:1000;font-size:15px;gap:8px;background:var(--paper)}.pick:before{content:"♥";color:var(--red);font-size:19px}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.primary,.secondary{border:2px solid var(--ink);border-radius:5px;padding:11px 23px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}.primary{background:var(--yellow)}.secondary{background:var(--paper)}.primary:hover,.secondary:hover{transform:translateY(-2px);box-shadow:4px 5px 0 var(--ink)}.back{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:4px 0;font-size:14px;font-weight:800}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--ink);padding-top:10px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.reveal{display:grid;grid-template-columns:minmax(0,310px) minmax(0,460px);width:min(100%,810px);align-items:stretch;gap:27px;animation:arrive .35s ease both}.reveal .card{transform:rotate(-1deg)}.reveal .card.b{transform:rotate(1deg)}.reveal .picture{height:clamp(90px,16vh,165px)}.reveal .card-copy{min-height:0}
+.policy{background:var(--paper);border:2px solid var(--ink);border-radius:9px;box-shadow:5px 6px 0 var(--ink);padding:22px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:12px}.policy .tag{font-size:13px;font-weight:900;color:var(--red);letter-spacing:.08em}.policy h2{font-size:clamp(23px,3vw,34px);font-weight:1000;line-height:1.2;border-bottom:2px solid var(--ink);padding-bottom:10px}.policy p{font-size:16px;line-height:1.65}.policy .context{font-size:14px;color:#514d42}.source{font-size:12px;color:#625c48;border-top:1px dashed #81765f;padding-top:10px}.reveal-title{font-size:clamp(28px,4vw,48px)}
+.ties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;width:100%}.tie{border:2px solid var(--ink);border-radius:8px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding:22px;font-size:19px;font-weight:900;text-align:left}.tie:hover{background:var(--yellow)}
+.result{width:min(100%,840px);background:var(--paper);border:2px solid var(--ink);border-radius:11px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;text-align:left}.identity{background:var(--winner);padding:25px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid var(--ink);gap:12px}.identity .result-image{min-height:95px;border:1.5px solid var(--ink);background:#fff8e7}.identity h2{font-size:clamp(32px,5vw,48px);line-height:1.15;font-weight:1000}.identity p{font-size:17px;font-weight:700}.breakdown{padding:24px;display:flex;flex-direction:column;gap:14px}.breakdown h3{margin:0;font-size:16px}.bar-row{display:grid;grid-template-columns:65px 1fr 51px;gap:10px;align-items:center;font-size:14px;font-weight:800}.bar{height:13px;border:1px solid var(--ink);background:#e6e0ce;border-radius:2px;overflow:hidden}.bar div{height:100%;border-right:1px solid var(--ink)}.choices{border-top:1px solid var(--ink);padding-top:12px;font-size:14px}.choices ul{margin:6px 0 0;padding-left:20px}.choices li{margin-bottom:5px}.note{font-size:13px;font-weight:700;max-width:720px}
+@keyframes arrive{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+@media(min-height:850px) and (min-width:800px){main{gap:21px}.picture{height:240px}.deck{width:760px}.card-copy{min-height:137px}}
+@media(max-width:650px){.shell{padding:15px 14px 14px}.game-top{gap:7px;font-size:12px}.progress span{width:17px}.reset{padding:5px 10px}.brand small{font-size:9px}.deck{gap:12px;padding:4px 5px}.card{padding:6px;border-radius:10px;box-shadow:3px 4px 0 var(--ink)}.card-head{padding:5px;font-size:10px;letter-spacing:0}.letter{height:25px;width:25px;font-size:17px}.picture{height:clamp(90px,20vw,150px)}.card-copy{padding:10px 8px;min-height:140px}.quote{font-size:16px;line-height:1.55}.pick{font-size:12px;padding:7px 4px}.pick:before{font-size:14px}.reveal{grid-template-columns:1fr;gap:14px}.reveal .card{width:min(100%,330px);margin:0 auto}.reveal .picture{height:80px}.reveal .card-copy{padding:10px}.policy{padding:17px;gap:8px}.result{grid-template-columns:1fr}.identity{border-right:0;border-bottom:2px solid var(--ink);padding:19px}.identity .result-image{min-height:70px}.breakdown{padding:17px}.foot{font-size:10px}.ties{gap:10px}.tie{padding:14px;font-size:16px}main{gap:12px;padding:20px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 粗線體等寬（粗版）用於標題與操作；卡牌和正文用思源黑體同源的繁中 Noto Sans TC。 */
+@font-face{font-family:"Lihsianti UI";src:url("tsuhsianti-monospaced.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Game Body";src:url("NotoSansTC-VariableFont_wght.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+body{font-family:"Game Body","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.brand,.brand small,.reset,.game-top,.question-label,h1,.policy .tag,.policy h2,.identity h2,.breakdown h3,.primary,.secondary,.foot,.tie,.bar-row,.note,.gender-choice,.gender-pick{font-family:"Lihsianti UI","Game Body","PingFang TC",sans-serif;font-weight:400}
+.card,.card-head,.card .letter,.card .pick,.card .quote,.scene,.policy p,.identity p,.choices li,.source{font-family:"Game Body","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.card-head,.card .letter,.card .pick,.card .quote{font-weight:600}
+.reset,.pick,.primary,.secondary{font-size:clamp(14px,1.5vw,18px)}
+.card-head,.game-top,.question-label,.foot{letter-spacing:.025em}
+@media(max-width:650px){.card-head{font-size:12px}.pick{font-size:13px}.reset{font-size:14px}.foot{font-size:11px}}
+
+[hidden]{display:none!important}
+.gender-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(100%,600px);padding:24px 5px}
+.gender-choice{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-weight:400;font-size:clamp(28px,5vw,46px);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.gender-m{background:var(--pink);transform:rotate(-2deg)}.gender-f{background:var(--aqua);transform:rotate(2deg)}.gender-choice:hover{transform:rotate(0) translateY(-5px);box-shadow:7px 9px 0 var(--ink)}
+.gender-pick{font-family:"Lihsianti UI","Game Body","PingFang TC",sans-serif;font-size:17px;font-weight:400;background:var(--paper);border:1.5px solid var(--ink);padding:6px 15px;border-radius:5px}
+@media(max-width:650px){.gender-deck{gap:14px}.gender-choice{min-height:155px;gap:12px}.gender-pick{font-size:14px}}
+
+/* 卡牌名稱、戀愛化標題、完整心動台詞與兩個中性特質標籤 */
+.card-name{flex:1;text-align:left;letter-spacing:0;font-size:16px;font-weight:700}
+.card-copy{justify-content:flex-start;gap:10px;padding:12px 14px 13px;min-height:155px}
+.card-title{font-family:"Game Body","Noto Sans TC","PingFang TC",sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,24px);line-height:1.3;margin:0;border-bottom:1.5px solid var(--ink);padding-bottom:7px}
+.card-copy .quote{font-family:"Game Body","Noto Sans TC","PingFang TC",sans-serif;font-size:clamp(15px,1.75vw,18px);font-weight:500;line-height:1.55;letter-spacing:0}
+.keywords{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:3px}
+.keyword{font-family:"Game Body","Noto Sans TC","PingFang TC",sans-serif;font-size:12px;font-weight:600;line-height:1.4;padding:4px 7px;border:1px solid var(--ink);border-radius:4px;background:var(--cardcolor)}
+.reveal .card-copy{min-height:0}
+@media(max-width:650px){.card-name{font-size:12px}.card-copy{padding:8px;gap:7px;min-height:185px}.card-title{font-size:17px;line-height:1.35;padding-bottom:5px}.card-copy .quote{font-size:14px;line-height:1.55}.keyword{font-size:10px;padding:3px 4px}.keywords{gap:4px}.reveal .card-copy{min-height:0}}
+
+/* 參考配色與圓角界面：橘色、蜜桃粉、暖黃；保留現有卡牌結構。 */
+:root{
+ --ink:#262422;--paper:#fffaf2;--bg:#ffac00;
+ --pink:#ffd3c2;--aqua:#ffdf79;--yellow:#f4e33a;--red:#d74d14;
+ --orange:#ff7237;--panel:#fff8ed;--line:#ebd6c1;
+}
+body{background-color:var(--bg);background-image:radial-gradient(#b766111b 1px,transparent 1px);background-size:7px 7px}
+.shell{max-width:1170px;padding:19px 30px 14px;gap:12px}
+header{border:0;border-radius:23px;background:var(--paper);padding:13px 20px;box-shadow:0 3px 0 #a5622830}
+.brand{display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.18}
+.brand small{margin-top:0;letter-spacing:.025em;font-size:13px;color:#473f35}
+.reset{background:white;border:1.5px solid var(--ink);border-radius:99px;padding:8px 17px;font-size:15px}
+.reset:hover{background:var(--pink)}
+main{position:relative;isolation:isolate;border:1px solid #fff5e6;background:var(--panel);border-radius:31px;padding:22px 38px 25px;box-shadow:0 6px 0 #ad672b29;overflow:hidden}
+main::before,main::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+main::before{width:155px;height:105px;left:-55px;top:80px;background:#ffd3c2;border-radius:55% 35% 60% 40%;transform:rotate(-29deg)}
+main::after{width:169px;height:137px;right:-63px;bottom:28px;background:#ffdf79;border-radius:38% 62% 39% 61%;transform:rotate(22deg)}
+h1{color:var(--ink);text-shadow:none;-webkit-text-stroke:0;letter-spacing:-.045em}
+.scene{color:#514439;font-weight:600}
+.game-top{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;letter-spacing:.025em}
+.progress span{height:9px;width:21px;border:0;background:#f3e7d8;border-radius:99px}
+.progress .done{background:var(--orange)}.progress .current{background:var(--ink)}
+.question-label{background:var(--yellow);color:var(--ink);border:1px solid #dfca26;border-radius:99px;padding:4px 14px}
+.deck{gap:34px;z-index:1}
+.card{padding:12px;border-radius:19px;border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink)}
+.card.a{--cardcolor:var(--pink)}.card.b{--cardcolor:var(--aqua)}
+.card-inner{border-radius:9px;background:#fffdf7}
+.card-head{padding:9px 11px}
+.letter{border:1.5px solid var(--ink)}
+.picture{background:#f9f2e7}.picture:before{inset:10px;border:1px solid #e5d8c5;border-radius:6px}
+.card-title{border-color:#ded4c5}
+.keyword{background:var(--cardcolor);border:0;border-radius:99px;padding:5px 10px}
+.card .pick{background:var(--ink);color:#fff7e9;border-top:0;margin:0 10px 10px;border-radius:99px;min-height:36px}
+.card .pick:before{color:var(--yellow);font-size:16px}
+.primary,.secondary,.gender-pick{border-radius:99px;box-shadow:none}
+.primary{background:var(--ink);color:#fff7e9;border-color:var(--ink);padding:11px 28px}
+.primary:hover,.secondary:hover{box-shadow:0 4px 0 #a65b182b;transform:translateY(-2px)}
+.secondary{background:#fff}
+.gender-choice{border-radius:26px;box-shadow:4px 5px 0 var(--ink)}
+.gender-pick{color:#fff7e9;background:var(--ink);border-color:var(--ink);padding:9px 18px}
+.policy,.result{border-radius:21px;background:#fffdf7;box-shadow:4px 5px 0 var(--ink)}
+.policy .tag{align-self:flex-start;color:var(--ink);background:var(--yellow);border-radius:99px;padding:4px 12px}
+.policy h2{border-bottom-color:var(--line)}
+.tie{border-radius:18px}
+.bar{background:#f3e7d8;border-color:var(--line);border-radius:99px}
+.note{color:#604c40}
+.foot{border:0;padding:2px 8px;font-size:13px}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+@media(max-width:650px){
+ .shell{padding:10px 10px 12px;gap:8px}
+ header{border-radius:18px;padding:9px 12px}
+ .brand small{font-size:11px}
+ .reset{font-size:13px;padding:6px 9px}
+ main{border-radius:22px;padding:17px 9px 20px;gap:12px}
+ main::before{width:78px;height:62px;left:-34px;top:70px}main::after{width:87px;height:70px;right:-40px;bottom:28px}
+ .deck{gap:10px;padding:5px}
+ .card{padding:6px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+ .card-inner{border-radius:7px}
+ .card-head{padding:5px}
+ .picture:before{inset:5px}
+ .card .pick{margin:0 5px 6px;min-height:32px;font-size:12px;padding:6px 4px;gap:4px}
+ .keyword{padding:4px 7px}
+ .progress span{width:15px;height:7px}
+ .game-top{padding:6px 8px}
+ .foot{font-size:10px;padding:1px 4px}
+ .gender-choice{border-radius:19px}
+ .policy,.result{border-radius:15px}
+}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="brand">政是我的菜<small id="brand-subtitle" hidden></small></div><button class="reset" id="reset">重新開始</button></header>
+<main id="game" aria-live="polite"></main>
+<footer class="foot"><span>第三展區｜我如何做決定？</span><span>選理想型，也是在選生活。</span></footer>
+</div>
+<script src="bank.js"></script><script>
+const F={蛋黃:{name:"樂天蛋黃派",desc:"重視自主安排、生活便利和彈性。",color:"#ffdf79",tie:"日常安排可以更自由"},蘋果:{name:"酸甜蘋果派",desc:"重視減輕費用、收入保障與財務穩定。",color:"#ff7237",tie:"把生活費和收入的不確定降下來"},新貴:{name:"香甜新貴派",desc:"重視陪伴、照顧，以及遇到困難時能取得支持。",color:"#d1b8e5",tie:"需要幫忙時，有人和資源接得住"},曠世:{name:"曠世奇派",desc:"重視公共建設、制度規劃、長期改善與永續。",color:"#aadbf9",tie:"把公共建設和制度規劃得更長久"}};
+let round=[],answers=[],index=0,mode="intro",tieChoice=null,gender=null;
+const game=document.getElementById("game");
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+function draw(){let items=[...BANK];for(let i=items.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items.slice(0,7)}
+function reset(){round=[];answers=[];index=0;tieChoice=null;gender=null;mode="intro";render()}
+function begin(g){gender=g;round=draw();answers=Array(7).fill(null);index=0;tieChoice=null;mode="question";render()}
+function scores(){let s=Object.fromEntries(Object.keys(F).map(k=>[k,0]));answers.forEach((a,i)=>{if(a!==null){const [p,q]=round[i].options[a].weights;s[p]+=2;s[q]++}});if(tieChoice)s[tieChoice]+=3;return s}
+function leaders(s){return Object.keys(s).filter(k=>s[k]===Math.max(...Object.values(s)))}
+function progress(){return '<div class="game-top"><span>第 '+(index+1)+'／7 題</span><div class="progress" aria-label="答題進度">'+round.map((_,i)=>'<span class="'+(i===index?'current':answers[i]!==null?'done':'')+'"></span>').join('')+'</div></div>'}
+function picture(q,o){return '<div class="picture" aria-label="插畫預留區" data-image-slot="'+q.id+'-'+o.letter+'"></div>'}
+function card(q,o,interactive,n){return '<'+(interactive?'button type="button"':'article')+' class="card '+o.letter.toLowerCase()+'" '+(interactive?'data-choice="'+n+'" aria-label="'+esc(o.quote)+'"':'')+'><div class="card-inner"><div class="card-head"><span class="letter">'+o.letter+'</span><span class="card-name">'+esc(o.name)+'</span></div>'+picture(q,o)+'<div class="card-copy"><h2 class="card-title">'+esc(o.title)+'</h2><p class="quote">「'+esc(o.quote)+'」</p><div class="keywords">'+o.keywords.map(k=>'<span class="keyword">'+esc(k)+'</span>').join('')+'</div></div>'+(interactive?'<div class="pick">選擇這張卡</div>':'<div class="pick">你的選擇</div>')+'</div></'+(interactive?'button':'article')+'>'}
+function render(){const subtitle=document.getElementById("brand-subtitle"),resetButton=document.getElementById("reset");subtitle.hidden=!gender;subtitle.textContent=gender?"什麼！？你是我的滿分"+gender+"ㄛ":"";resetButton.hidden=mode==="intro";document.title=gender?"政是我的菜｜什麼！？你是我的滿分"+gender+"ㄛ":"政是我的菜";if(mode==="intro"){game.innerHTML='<h1>你想跟誰談戀愛？</h1><p class="scene">選擇你想談戀愛的對象。</p><div class="gender-deck"><button class="gender-choice gender-m" data-gender="男"><span>男生</span><span class="gender-pick">就選你了！</span></button><button class="gender-choice gender-f" data-gender="女"><span>女生</span><span class="gender-pick">就選你了！</span></button></div>';return}if(mode==="question"){let q=round[index];game.innerHTML=progress()+'<span class="question-label">'+esc(q.category)+'</span><h1>哪一句讓你心動？</h1><p class="scene">'+esc(q.scene)+'</p><div class="deck">'+q.options.map((o,i)=>card(q,o,true,i)).join('')+'</div>'+'<span class="note">點擊其中一張卡片，揭曉你的選擇。</span>'}
+else if(mode==="reveal"){let q=round[index],o=q.options[answers[index]];game.innerHTML=progress()+'<h1 class="reveal-title">原來，這也是政見！</h1><div class="reveal">'+card(q,o,false)+'<article class="policy"><span class="tag">政策揭曉</span><h2>'+esc(o.policy)+'</h2><p>'+esc(o.detail)+'</p><p class="context">'+esc(q.context)+'</p><div class="source">資料來源：'+esc(o.source)+'</div></article></div><div class="controls"><button class="primary" data-action="next">'+(index===6?'看我的派系':'下一題')+'</button></div>'}
+else if(mode==="tie"){const ls=leaders(scores());game.innerHTML='<div class="game-top">加碼題｜最後一次選擇</div><h1>心動不只一種！</h1><p class="scene">如果只能先改善一件事，你最在意什麼？</p><div class="ties">'+ls.map(k=>'<button class="tie" data-tie="'+k+'">'+esc(F[k].tie)+'</button>').join('')+'</div>'}
+else{let s=scores(),total=tieChoice?24:21,k=leaders(s)[0],f=F[k];let chosen=answers.map((a,i)=>round[i].options[a]);let relevant=chosen.filter(o=>o.weights[0]===k).concat(chosen.filter(o=>o.weights[1]===k&&o.weights[0]!==k)).slice(0,2);if(!relevant.length)relevant=chosen.slice(0,2);game.innerHTML='<h1>你的心動派系是…</h1><div class="result" style="--winner:'+f.color+'"><div class="identity"><div class="result-image" aria-label="派系插畫預留區"></div><h2>'+f.name+'</h2><p>'+f.desc+'</p></div><div class="breakdown"><h3>你的派系分布</h3>'+Object.keys(F).map(x=>'<div class="bar-row"><span>'+x+'</span><div class="bar"><div style="width:'+s[x]/total*100+'%;background:'+F[x].color+'"></div></div><span>'+ (s[x]/total*100).toFixed(1)+'%</span></div>').join('')+'<div class="choices"><h3>你曾經選擇</h3><ul>'+relevant.map(o=>'<li>'+esc(o.policy)+'</li>').join('')+'</ul></div></div></div><p class="note">你的選擇反映這一輪的政策偏好，並不是政黨立場或人格定論。</p><div class="controls"><button class="primary" data-action="reset">再抽一次</button></div>'}}
+game.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.gender){if(mode==="intro"&&["男","女"].includes(b.dataset.gender))begin(b.dataset.gender);return}if(b.dataset.choice!==undefined){if(mode!=="question"||answers[index]!==null)return;answers[index]=Number(b.dataset.choice);tieChoice=null;mode="reveal"}else if(b.dataset.tie){if(mode!=="tie")return;tieChoice=b.dataset.tie;mode="result"}else switch(b.dataset.action){case"next":if(mode!=="reveal")return;if(index<6){index++;mode=answers[index]===null?"question":"reveal"}else{tieChoice=null;mode=leaders(scores()).length>1?"tie":"result"}break;case"reset":reset();return;default:return}render()});
+document.getElementById("reset").addEventListener("click",()=>{if(answers.some(a=>a!==null)&&mode!=="result"&&!confirm("確定重新抽題？本輪選擇將清除。"))return;reset()});
+reset();
+</script>
+</body></html>
